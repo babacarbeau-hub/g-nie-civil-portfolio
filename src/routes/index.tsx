@@ -2,13 +2,20 @@ import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowDownToLine,
+  ArrowUpRight,
+  Box,
   Building2,
+  Calculator,
   Code2,
+  Layers3,
   Mail,
   MapPin,
   Menu,
+  MessageCircle,
   Phone,
+  ScanSearch,
   X,
+  Youtube,
 } from "lucide-react";
 
 import portrait from "@/assets/baye-amadou-lamine-diallo.png.asset.json";
@@ -268,11 +275,177 @@ function Hero() {
   );
 }
 
+function StructuraLogo() {
+  return (
+    <svg
+      viewBox="0 0 96 104"
+      className="h-24 w-22 shrink-0"
+      role="img"
+      aria-label="Logo STRUCTURA : immeuble bleu marine et orange sur deux arcs"
+    >
+      <path d="M25 73V25L49 12L72 25V73Z" className="fill-engineering/5" />
+      <path d="M25 73V25L49 12L72 25V73" className="fill-none stroke-primary" strokeWidth="3" />
+      <path d="M49 12V73M25 25L49 37L72 25" className="fill-none stroke-primary" strokeWidth="2" />
+      <path d="M31 32L43 38V47L31 41ZM31 48L43 54V63L31 57Z" className="fill-engineering" />
+      <path d="M55 38L66 32V41L55 47ZM55 54L66 48V57L55 63Z" className="fill-accent" />
+      <path d="M8 76Q48 101 88 76" className="fill-none stroke-accent" strokeWidth="4" strokeLinecap="round" />
+      <path d="M17 85Q48 103 79 85" className="fill-none stroke-primary" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+const structuraPillars = [
+  {
+    number: "01",
+    title: "Outils de Calcul",
+    icon: Calculator,
+    content: (
+      <>
+        <p className="mt-4 text-sm font-semibold leading-6 text-foreground">65 calculateurs Eurocodes &amp; BAEL</p>
+        <div className="mt-3 inline-flex rounded-full bg-accent/10 px-3 py-1.5 font-mono text-[10px] font-semibold text-accent-strong">
+          5 gratuits + 60 Pro
+        </div>
+        <p className="mt-4 text-sm leading-6 text-muted-foreground">Descentes de charges, notes de calcul</p>
+      </>
+    ),
+  },
+  {
+    number: "02",
+    title: "Studio Plans Commentés",
+    icon: Layers3,
+    content: (
+      <>
+        <p className="mt-4 text-sm font-semibold leading-6 text-foreground">Générateur 8 calques</p>
+        <div className="mt-5 flex gap-1.5" aria-label="8 calques">
+          {Array.from({ length: 8 }, (_, index) => (
+            <span key={index} className="h-1.5 flex-1 rounded-full bg-engineering/20 last:bg-accent" />
+          ))}
+        </div>
+      </>
+    ),
+  },
+  {
+    number: "03",
+    title: "Plans de Coffrage & Ferraillage 2D/3D",
+    icon: Box,
+    content: (
+      <div className="mt-4 flex items-center gap-3">
+        <span className="rounded-full bg-primary px-3 py-1.5 font-mono text-[10px] font-semibold text-primary-foreground">
+          Pro
+        </span>
+        <span className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground">2D / 3D</span>
+      </div>
+    ),
+  },
+  {
+    number: "04",
+    title: "Diagnostic & Pathologies du bâtiment",
+    icon: ScanSearch,
+    content: (
+      <p className="mt-4 text-sm leading-6 text-muted-foreground">Diagnostic &amp; pathologies du bâtiment</p>
+    ),
+  },
+];
+
+function StructuraSection() {
+  return (
+    <section id="structura" className="relative border-t border-border bg-card py-20 sm:py-24" aria-labelledby="structura-title">
+      <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+        <div className="grid items-center gap-8 lg:grid-cols-[auto_1fr] lg:gap-10">
+          <StructuraLogo />
+          <div>
+            <p className="font-mono text-[10px] font-semibold tracking-[0.2em] text-accent">L&apos;ÉCOSYSTÈME STRUCTURA</p>
+            <h2 id="structura-title" className="mt-3 font-display text-3xl font-bold tracking-[-0.04em] text-foreground sm:text-4xl lg:text-5xl">
+              STRUCTURA <span className="text-engineering">— Le génie civil en mouvement</span>
+            </h2>
+            <p className="mt-4 font-mono text-xs text-muted-foreground">(Fondateur, 2026)</p>
+          </div>
+        </div>
+
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {structuraPillars.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <article
+                key={pillar.number}
+                className="group relative flex min-h-[250px] flex-col overflow-hidden rounded-lg border border-border bg-background p-6 transition-all hover:-translate-y-1 hover:border-engineering/30 hover:shadow-technical"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <span className="grid size-11 place-items-center rounded-md bg-engineering/5 text-engineering transition-colors group-hover:bg-engineering group-hover:text-primary-foreground">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <span className="font-mono text-[10px] tracking-[0.16em] text-muted-foreground">{pillar.number}</span>
+                </div>
+                <h3 className="mt-6 font-display text-lg font-bold leading-snug tracking-tight text-foreground">{pillar.title}</h3>
+                <div className="mt-auto">{pillar.content}</div>
+                <span className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform group-hover:scale-x-100" />
+              </article>
+            );
+          })}
+        </div>
+
+        <aside className="relative mt-8 overflow-hidden rounded-lg bg-primary p-6 text-primary-foreground shadow-technical sm:p-8 lg:p-10" aria-label="Chaîne YouTube et contact STRUCTURA">
+          <div className="pointer-events-none absolute -right-16 -top-24 size-72 rounded-full border border-primary-foreground/10" />
+          <div className="pointer-events-none absolute -right-4 -top-12 size-48 rounded-full border border-primary-foreground/10" />
+          <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+              <span className="grid size-14 shrink-0 place-items-center rounded-md bg-accent text-accent-foreground">
+                <Youtube className="size-7" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="font-mono text-[10px] font-medium tracking-[0.18em] text-primary-foreground/60">CHAÎNE YOUTUBE OFFICIELLE</p>
+                <h3 className="mt-2 font-display text-2xl font-bold tracking-tight">Structura Génie Civil</h3>
+                <p className="mt-2 text-sm text-primary-foreground/70">
+                  Près de <strong className="font-display text-xl text-accent">98 000 vues</strong>
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
+              <a
+                href="https://youtube.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-bold text-accent-foreground transition-colors hover:bg-accent-strong"
+              >
+                Voir la chaîne
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+              <a
+                href="https://wa.me/221787441380"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-primary-foreground/25 px-5 py-3 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
+                aria-label="Contacter STRUCTURA sur WhatsApp au +221 78 744 13 80"
+              >
+                <MessageCircle className="size-4 text-accent" aria-hidden="true" />
+                +221 78 744 13 80
+              </a>
+            </div>
+          </div>
+          <div className="relative mt-8 border-t border-primary-foreground/15 pt-5">
+            <a
+              href="mailto:structura.geniecivil@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 break-all text-sm text-primary-foreground/75 transition-colors hover:text-accent"
+            >
+              <Mail className="size-4 shrink-0 text-accent" aria-hidden="true" />
+              structura.geniecivil@gmail.com
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  );
+}
+
 function Portfolio() {
   return (
     <>
       <Header />
       <Hero />
+      <StructuraSection />
     </>
   );
 }
