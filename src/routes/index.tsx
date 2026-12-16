@@ -14,6 +14,8 @@ import {
   MessageCircle,
   Phone,
   ScanSearch,
+  UsersRound,
+  Wrench,
   X,
   Youtube,
 } from "lucide-react";
@@ -440,12 +442,157 @@ function StructuraSection() {
   );
 }
 
+const projectFilters = ["Tous", "Génie Civil", "Développement", "Communauté"] as const;
+
+type ProjectFilter = (typeof projectFilters)[number];
+
+const projects: Array<{
+  category: Exclude<ProjectFilter, "Tous">;
+  title: string;
+  context: string;
+  note?: string;
+  description: string;
+  tools?: string[];
+}> = [
+  {
+    category: "Génie Civil",
+    title: "Mémoire de Licence — Bâtiment R+5 à Keur Massar",
+    context: "2025",
+    description: "Conception architecturale, descente de charges et dimensionnement béton armé.",
+    tools: ["Robot Structural Analysis", "AutoCAD"],
+  },
+  {
+    category: "Génie Civil",
+    title: "Étude et conception d'un réseau d'assainissement",
+    context: "ESEBAT, 2024",
+    description:
+      "Analyse topographique et hydrologique, calcul des débits, pentes et dimensionnement des canalisations.",
+    tools: ["Hydraulique", "Topographie"],
+  },
+  {
+    category: "Développement",
+    title: "Plateforme numérique de gestion médicale",
+    context: "Mémoire Génie Logiciel, 2025",
+    note: "17/20",
+    description:
+      "Application web de gestion des rendez-vous médicaux au Sénégal, validée avec la mention d'excellence.",
+    tools: ["Architecture Web", "Base de données"],
+  },
+  {
+    category: "Développement",
+    title: "NexJob — Portail d'emploi multi-secteurs",
+    context: "Fondateur",
+    description: "Plateforme couvrant 17 secteurs dont le BTP avec candidature en un clic.",
+  },
+  {
+    category: "Communauté",
+    title: "Global Civil — Réseau international BTP",
+    context: "Co-administrateur",
+    description:
+      "Co-administration du groupe WhatsApp international d'entraide BTP aux côtés du fondateur du réseau et de sa chaîne YouTube, partage de ressources techniques.",
+  },
+];
+
+function ProjectsSection() {
+  const [activeFilter, setActiveFilter] = useState<ProjectFilter>("Tous");
+  const visibleProjects = projects.filter(
+    (project) => activeFilter === "Tous" || project.category === activeFilter,
+  );
+
+  return (
+    <section id="projets" className="technical-grid border-t border-border py-20 sm:py-24" aria-labelledby="projects-title">
+      <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="font-mono text-[10px] font-semibold tracking-[0.2em] text-accent">RÉALISATIONS &amp; IMPACT</p>
+            <h2 id="projects-title" className="mt-3 font-display text-3xl font-bold tracking-[-0.04em] text-foreground sm:text-4xl lg:text-5xl">
+              Projets <span className="text-engineering">&amp; Engagements</span>
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap gap-2" aria-label="Filtrer les projets">
+            {projectFilters.map((filter) => {
+              const isActive = activeFilter === filter;
+              return (
+                <button
+                  key={filter}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => setActiveFilter(filter)}
+                  className={`rounded-full border px-4 py-2.5 text-xs font-semibold transition-all ${
+                    isActive
+                      ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                      : "border-border bg-card text-muted-foreground hover:border-engineering/30 hover:text-engineering"
+                  }`}
+                >
+                  {filter}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="mt-10 grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3" aria-live="polite">
+          {visibleProjects.map((project) => {
+            const CategoryIcon = project.category === "Génie Civil" ? Building2 : project.category === "Développement" ? Code2 : UsersRound;
+            const projectNumber = String(projects.indexOf(project) + 1).padStart(2, "0");
+
+            return (
+              <article
+                key={project.title}
+                className="group relative flex min-h-[340px] flex-col overflow-hidden rounded-lg border border-border bg-card p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-engineering/30 hover:shadow-technical sm:p-7"
+              >
+                <div className="flex items-center justify-between gap-4">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-engineering/5 px-3 py-1.5 text-[11px] font-semibold text-engineering">
+                    <CategoryIcon className="size-3.5" aria-hidden="true" />
+                    {project.category}
+                  </span>
+                  <span className="font-mono text-[10px] tracking-[0.16em] text-muted-foreground">{projectNumber}</span>
+                </div>
+
+                <h3 className="mt-6 font-display text-xl font-bold leading-snug tracking-tight text-foreground">{project.title}</h3>
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <p className="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-accent-strong">{project.context}</p>
+                  {project.note && (
+                    <span className="rounded-full bg-accent/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-accent-strong">
+                      Note : {project.note}
+                    </span>
+                  )}
+                </div>
+                <p className="mt-5 text-sm leading-7 text-muted-foreground">{project.description}</p>
+
+                {project.tools && (
+                  <div className="mt-auto pt-7">
+                    <div className="mb-3 flex items-center gap-2 font-mono text-[9px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+                      <Wrench className="size-3.5 text-accent" aria-hidden="true" />
+                      Outils
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {project.tools.map((tool) => (
+                        <span key={tool} className="rounded-md border border-border bg-background px-2.5 py-1.5 text-[11px] font-medium text-foreground">
+                          {tool}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                <span className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform group-hover:scale-x-100" />
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Portfolio() {
   return (
     <>
       <Header />
       <Hero />
       <StructuraSection />
+      <ProjectsSection />
     </>
   );
 }
