@@ -20,7 +20,7 @@ import {
   Youtube,
 } from "lucide-react";
 
-import portrait from "../assets/Photo-profil.jpg";
+const portrait = "https://github.com/babacarbeau-hub/g-nie-civil-portfolio/blob/main/Photo-profil.jpg?raw=true";
 
 import { CompetencesSection, ContactFooter, ParcoursSection } from "@/components/portfolio-final-sections";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
