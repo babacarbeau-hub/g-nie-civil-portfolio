@@ -22,6 +22,7 @@ import {
 
 import portrait from "@/assets/baye-amadou-lamine-diallo.png.asset.json";
 import cv from "@/assets/CV-Baye-Amadou-Lamine-DIALLO.pdf.asset.json";
+import { CompetencesSection, ContactFooter, ParcoursSection } from "@/components/portfolio-final-sections";
 
 const navigation = [
   { label: "Profil", href: "#profil" },
@@ -35,20 +36,20 @@ const navigation = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Baye Amadou Lamine DIALLO — Génie Civil & Numérique BTP" },
+      { title: "Baye Amadou Lamine DIALLO | Master Génie Civil & Alternance BTP France" },
       {
         name: "description",
         content:
-          "Portfolio académique et professionnel de Baye Amadou Lamine DIALLO, candidat au Master Génie Civil en France et disponible en alternance ou stage.",
+          "Candidat au Master Génie Civil en France, Baye Amadou Lamine DIALLO présente ses projets BTP, compétences Eurocodes et solutions numériques. Disponible en alternance.",
       },
       {
         property: "og:title",
-        content: "Baye Amadou Lamine DIALLO — Génie Civil & Numérique BTP",
+        content: "Baye Amadou Lamine DIALLO | Master Génie Civil & Alternance BTP France",
       },
       {
         property: "og:description",
         content:
-          "Double compétence en Génie Civil et Génie Logiciel, au service des structures et des outils numériques BTP.",
+          "Double compétence Génie Civil et Génie Logiciel : calcul de structures, BIM, projets BTP et développement web. Mobilité France pour Master, alternance ou stage.",
       },
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -192,7 +193,7 @@ function Hero() {
             normes Eurocodes.
           </p>
 
-          <div id="contact" className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-border pt-6">
+          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-border pt-6">
             <div className="flex items-center gap-2.5 text-xs font-medium text-muted-foreground sm:text-sm">
               <MapPin className="size-4 shrink-0 text-accent" aria-hidden="true" />
               <span>
@@ -593,6 +594,9 @@ function Portfolio() {
       <Hero />
       <StructuraSection />
       <ProjectsSection />
+      <CompetencesSection />
+      <ParcoursSection />
+      <ContactFooter />
     </>
   );
 }
