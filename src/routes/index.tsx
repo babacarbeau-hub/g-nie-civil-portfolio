@@ -20,7 +20,7 @@ import {
   Youtube,
 } from "lucide-react";
 
-const portrait = "/Photo-profil.jpg";
+import portrait from "@/assets/Photo-profil.jpg";
 
 import { CompetencesSection, ContactFooter, ParcoursSection } from "@/components/portfolio-final-sections";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
