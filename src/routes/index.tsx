@@ -21,8 +21,10 @@ import {
 } from "lucide-react";
 
 import portrait from "@/assets/baye-amadou-lamine-diallo.png.asset.json";
-import cv from "@/assets/CV-Baye-Amadou-Lamine-DIALLO.pdf.asset.json";
 import { CompetencesSection, ContactFooter, ParcoursSection } from "@/components/portfolio-final-sections";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+
+const cvUrl = "https://drive.google.com/file/d/1dJXuw3QR93p5YZtAla5W3qA_fjaD5N-M/view?usp=drive_link";
 
 const navigation = [
   { label: "Profil", href: "#profil" },
@@ -97,8 +99,9 @@ function Header() {
 
         <div className="flex items-center gap-2">
           <a
-            href={cv.url}
-            download="CV-Baye-Amadou-Lamine-DIALLO.pdf"
+            href={cvUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="hidden items-center justify-center gap-2 rounded-md bg-accent px-4 py-2.5 text-xs font-bold text-accent-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:bg-accent-strong hover:shadow-accent sm:inline-flex"
           >
             <ArrowDownToLine className="size-4" aria-hidden="true" />
@@ -138,8 +141,9 @@ function Header() {
               </a>
             ))}
             <a
-              href={cv.url}
-              download="CV-Baye-Amadou-Lamine-DIALLO.pdf"
+              href={cvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="mt-4 inline-flex items-center justify-center gap-2 rounded-md bg-accent px-4 py-3 text-sm font-bold text-accent-foreground"
             >
               <ArrowDownToLine className="size-4" aria-hidden="true" />
@@ -369,8 +373,8 @@ function StructuraSection() {
           {structuraPillars.map((pillar) => {
             const Icon = pillar.icon;
             return (
+              <Dialog key={pillar.number}>
               <article
-                key={pillar.number}
                 className="group relative flex min-h-[250px] flex-col overflow-hidden rounded-lg border border-border bg-background p-6 transition-all hover:-translate-y-1 hover:border-engineering/30 hover:shadow-technical"
               >
                 <div className="flex items-start justify-between gap-4">
@@ -381,8 +385,25 @@ function StructuraSection() {
                 </div>
                 <h3 className="mt-6 font-display text-lg font-bold leading-snug tracking-tight text-foreground">{pillar.title}</h3>
                 <div className="mt-auto">{pillar.content}</div>
+                <DialogTrigger asChild>
+                  <button type="button" aria-label={`Voir les détails : ${pillar.title}`} className="absolute inset-0 z-10 cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-accent" />
+                </DialogTrigger>
                 <span className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform group-hover:scale-x-100" />
               </article>
+              <DialogContent className="z-[60] max-h-[85dvh] w-[calc(100%-2rem)] overflow-y-auto rounded-lg sm:max-w-xl">
+                <DialogHeader className="pr-6">
+                  <DialogTitle className="font-display text-2xl leading-snug text-engineering">{pillar.title}</DialogTitle>
+                  <DialogDescription>STRUCTURA — Pôle {pillar.number} · Fondateur, 2026</DialogDescription>
+                </DialogHeader>
+                <div>
+                  <h4 className="text-sm font-semibold text-foreground">Description et détails techniques</h4>
+                  {pillar.content}
+                </div>
+                <DialogClose asChild>
+                  <button type="button" className="mt-2 justify-self-end rounded-md bg-accent px-4 py-2 text-sm font-bold text-accent-foreground">Fermer</button>
+                </DialogClose>
+              </DialogContent>
+              </Dialog>
             );
           })}
         </div>
@@ -415,7 +436,7 @@ function StructuraSection() {
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </a>
               <a
-                href="https://wa.me/221787441380"
+                href="https://wa.me"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-md border border-primary-foreground/25 px-5 py-3 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
@@ -539,8 +560,8 @@ function ProjectsSection() {
             const projectNumber = String(projects.indexOf(project) + 1).padStart(2, "0");
 
             return (
+              <Dialog key={project.title}>
               <article
-                key={project.title}
                 className="group relative flex min-h-[340px] flex-col overflow-hidden rounded-lg border border-border bg-card p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-engineering/30 hover:shadow-technical sm:p-7"
               >
                 <div className="flex items-center justify-between gap-4">
@@ -577,8 +598,33 @@ function ProjectsSection() {
                     </div>
                   </div>
                 )}
+                <DialogTrigger asChild>
+                  <button type="button" aria-label={`Voir les détails : ${project.title}`} className="absolute inset-0 z-10 cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-accent" />
+                </DialogTrigger>
                 <span className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform group-hover:scale-x-100" />
               </article>
+              <DialogContent className="z-[60] max-h-[85dvh] w-[calc(100%-2rem)] overflow-y-auto rounded-lg sm:max-w-xl">
+                <DialogHeader className="pr-6">
+                  <DialogTitle className="font-display text-2xl leading-snug text-engineering">{project.title}</DialogTitle>
+                  <DialogDescription>{project.category} · {project.context}{project.note ? ` · Note : ${project.note}` : ""}</DialogDescription>
+                </DialogHeader>
+                <div>
+                  <h4 className="text-sm font-semibold text-foreground">Description complète et détails techniques</h4>
+                  <p className="mt-3 text-sm leading-7 text-muted-foreground">{project.description}</p>
+                </div>
+                {project.tools && (
+                  <div>
+                    <h4 className="text-sm font-semibold text-foreground">Outils</h4>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {project.tools.map((tool) => <span key={tool} className="rounded-md border border-border bg-card px-3 py-2 text-sm text-foreground">{tool}</span>)}
+                    </div>
+                  </div>
+                )}
+                <DialogClose asChild>
+                  <button type="button" className="mt-2 justify-self-end rounded-md bg-accent px-4 py-2 text-sm font-bold text-accent-foreground">Fermer</button>
+                </DialogClose>
+              </DialogContent>
+              </Dialog>
             );
           })}
         </div>
